@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AI Learners Club Verification</title>
+</head>
+<body>
+  <h2>AI Learners Club Certificate Verification</h2>
+  <div id="result">Loading...</div>
+
+<script>
+  async function verify() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
+    const resultDiv = document.getElementById('result');
+
+    if (!id) {
+      resultDiv.innerHTML = "<p>No certificate ID found!</p>";
+      return;
+    }
+
+    const res = await fetch('verified.json');
+    const data = await res.json();
+    const record = data.find(x => x.id === id);
+
+    if (record) {
+      resultDiv.innerHTML = `
+        <p><b>Status:</b> ✅ Verified</p>
+        <p><b>ID:</b> ${record.id}</p>
+        <p><b>Name:</b> ${record.name}</p>
+        <p><b>Course:</b> ${record.course}</p>
+        <p><b>Date:</b> ${record.date}</p>
+      `;
+    } else {
+      resultDiv.innerHTML = `<p>❌ Not Verified</p>`;
+    }
+  }
+
+  verify();
+</script>
+</body>
+</html>
